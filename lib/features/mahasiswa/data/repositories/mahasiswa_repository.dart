@@ -1,48 +1,36 @@
+import 'dart:convert';
+import 'package:dio/dio.dart';
+import 'package:http/http.dart' as http;
 import 'package:mobilepraktikum/features/mahasiswa/data/models/mahasiswa_model.dart';
 
 class MahasiswaRepository {
-  /// Mendapatkan daftar mahasiswa
-  Future<List<MahasiswaModel>> getMahasiswaList() async {
-    // Simulasi network delay
-    await Future.delayed(const Duration(seconds: 1));
+  final Dio _dio = Dio();
 
-    // Data dummy mahasiswa
-    return [
-      MahasiswaModel(
-        nama: 'Budi Santoso',
-        nim: '2021001',
-        email: 'budi.santoso@example.com',
-        jurusan: 'Teknik Informatika',
-        angkatan: '2021',
-      ),
-      MahasiswaModel(
-        nama: 'Siti Rahayu',
-        nim: '2021002',
-        email: 'siti.rahayu@example.com',
-        jurusan: 'Teknik Informatika',
-        angkatan: '2021',
-      ),
-      MahasiswaModel(
-        nama: 'Ahmad Fauzi',
-        nim: '2022001',
-        email: 'ahmad.fauzi@example.com',
-        jurusan: 'Teknik Informatika',
-        angkatan: '2022',
-      ),
-      MahasiswaModel(
-        nama: 'Dewi Kusuma',
-        nim: '2022002',
-        email: 'dewi.kusuma@example.com',
-        jurusan: 'Teknik Informatika',
-        angkatan: '2022',
-      ),
-      MahasiswaModel(
-        nama: 'Rizky Pratama',
-        nim: '2023001',
-        email: 'rizky.pratama@example.com',
-        jurusan: 'Teknik Informatika',
-        angkatan: '2023',
-      ),
-    ];
+  // Menggunakan http
+  Future<List<MahasiswaModel>> getMahasiswaListHttp() async {
+    final response = await http.get(
+      Uri.parse('https://jsonplaceholder.typicode.com/comments'),
+      headers: {'Accept': 'application/json'},
+    );
+    if (response.statusCode == 200) {
+      final List<dynamic> data = jsonDecode(response.body);
+      return data.map((json) => MahasiswaModel.fromJson(json)).toList();
+    } else {
+      throw Exception('Gagal memuat data mahasiswa: ${response.statusCode}');
+    }
+  }
+
+  // Menggunakan dio
+  Future<List<MahasiswaModel>> getMahasiswaList() async {
+    try {
+      final response = await _dio.get(
+        'https://jsonplaceholder.typicode.com/comments',
+        options: Options(headers: {'Accept': 'application/json'}),
+      );
+      final List<dynamic> data = response.data;
+      return data.map((json) => MahasiswaModel.fromJson(json)).toList();
+    } on DioException catch (e) {
+      throw Exception('Error: ${e.message}');
+    }
   }
 }

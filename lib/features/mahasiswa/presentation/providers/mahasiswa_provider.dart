@@ -6,31 +6,21 @@ final mahasiswaRepositoryProvider = Provider<MahasiswaRepository>((ref) {
   return MahasiswaRepository();
 });
 
-class MahasiswaNotifier extends StateNotifier<AsyncValue<List<MahasiswaModel>>> {
-  final MahasiswaRepository _repository;
-
-  MahasiswaNotifier(this._repository) : super(const AsyncValue.loading()) {
-    loadMahasiswaList();
-  }
-
-  Future<void> loadMahasiswaList() async {
-    state = const AsyncValue.loading();
-    try {
-      final data = await _repository.getMahasiswaList();
-      state = AsyncValue.data(data);
-    } catch (error, stackTrace) {
-      state = AsyncValue.error(error, stackTrace);
-    }
+class MahasiswaNotifier extends AutoDisposeAsyncNotifier<List<MahasiswaModel>> {
+  @override
+  Future<List<MahasiswaModel>> build() async {
+    return await ref.read(mahasiswaRepositoryProvider).getMahasiswaList();
   }
 
   Future<void> refresh() async {
-    await loadMahasiswaList();
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(
+          () => ref.read(mahasiswaRepositoryProvider).getMahasiswaList(),
+    );
   }
 }
 
-final mahasiswaNotifierProvider = StateNotifierProvider.autoDispose<
-  MahasiswaNotifier,
-  AsyncValue<List<MahasiswaModel>>>((ref) {
-final repository = ref.watch(mahasiswaRepositoryProvider);
-return MahasiswaNotifier(repository);
-});
+final mahasiswaNotifierProvider =
+AsyncNotifierProvider.autoDispose<MahasiswaNotifier, List<MahasiswaModel>>(
+  MahasiswaNotifier.new,
+);

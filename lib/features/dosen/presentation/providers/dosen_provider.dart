@@ -2,42 +2,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobilepraktikum/features/dosen/data/models/dosen_model.dart';
 import 'package:mobilepraktikum/features/dosen/data/repositories/dosen_repository.dart';
 
-// Repository Provider
 final dosenRepositoryProvider = Provider<DosenRepository>((ref) {
   return DosenRepository();
-}); // Provider
+});
 
-// StateNotifier untuk mengelola state dosen
-class DosenNotifier extends StateNotifier<AsyncValue<List<DosenModel>>> {
-  final DosenRepository _repository;
-
-  DosenNotifier(this._repository) : super(const AsyncValue.loading()) {
-    loadDosenList();
+class DosenNotifier extends AutoDisposeAsyncNotifier<List<DosenModel>> {
+  @override
+  Future<List<DosenModel>> build() async {
+    return await ref.read(dosenRepositoryProvider).getDosenList();
   }
 
-  /// Load data dosen dalam bentuk list
-  Future<void> loadDosenList() async {
-    state = const AsyncValue.loading();
-    try {
-      final data = await _repository.getDosenList();
-      state = AsyncValue.data(data);
-    } catch (error, stackTrace) {
-      state = AsyncValue.error(error, stackTrace);
-    }
-  }
-
-  /// Refresh data dosen dalam bentuk list
   Future<void> refresh() async {
-    await loadDosenList();
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(
+          () => ref.read(dosenRepositoryProvider).getDosenList(),
+    );
   }
 }
 
-// Dosen Notifier Provider
 final dosenNotifierProvider =
-    StateNotifierProvider.autoDispose<
-      DosenNotifier,
-      AsyncValue<List<DosenModel>>
->((ref) {
-final repository = ref.watch(dosenRepositoryProvider);
-return DosenNotifier(repository);
-});
+AsyncNotifierProvider.autoDispose<DosenNotifier, List<DosenModel>>(
+  DosenNotifier.new,
+);

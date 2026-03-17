@@ -28,7 +28,7 @@ class MahasiswaAktifPage extends ConsumerWidget {
       body: mahasiswaAktifState.when(
         loading: () => const LoadingWidget(),
         error: (error, stack) => CustomErrorWidget(
-          message: 'Gagal memuat data: ${error.toString()}',
+          message: 'Gagal memuat data mahasiswa aktif: ${error.toString()}',
           onRetry: () {
             ref.read(mahasiswaAktifNotifierProvider.notifier).refresh();
           },

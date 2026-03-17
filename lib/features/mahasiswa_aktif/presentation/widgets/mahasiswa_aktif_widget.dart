@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:mobilepraktikum/core/constants/app_constants.dart';
 import 'package:mobilepraktikum/features/mahasiswa_aktif/data/models/mahasiswa_aktif_model.dart';
 
-class ModernMahasiswaAktifCard extends StatefulWidget {
+// ─── 1. MahasiswaAktifCard ────────────────────────────────────────────────────
+class MahasiswaAktifCard extends StatefulWidget {
   final MahasiswaAktifModel mahasiswaAktif;
   final VoidCallback? onTap;
   final List<Color>? gradientColors;
 
-  const ModernMahasiswaAktifCard({
+  const MahasiswaAktifCard({
     Key? key,
     required this.mahasiswaAktif,
     this.onTap,
@@ -15,10 +16,10 @@ class ModernMahasiswaAktifCard extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<ModernMahasiswaAktifCard> createState() => _ModernMahasiswaAktifCardState();
+  State<MahasiswaAktifCard> createState() => _MahasiswaAktifCardState();
 }
 
-class _ModernMahasiswaAktifCardState extends State<ModernMahasiswaAktifCard>
+class _MahasiswaAktifCardState extends State<MahasiswaAktifCard>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
@@ -30,10 +31,8 @@ class _ModernMahasiswaAktifCardState extends State<ModernMahasiswaAktifCard>
       duration: const Duration(milliseconds: 150),
       vsync: this,
     );
-    _scaleAnimation = Tween<double>(
-      begin: 1.0,
-      end: 0.97,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.97)
+        .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -76,15 +75,13 @@ class _ModernMahasiswaAktifCardState extends State<ModernMahasiswaAktifCard>
               ),
             ],
             border: Border.all(
-              color: gradientColors[0].withOpacity(0.1),
-              width: 1,
-            ),
+                color: gradientColors[0].withOpacity(0.1), width: 1),
           ),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                // Avatar
+                // Avatar userId
                 Container(
                   width: 60,
                   height: 60,
@@ -105,74 +102,61 @@ class _ModernMahasiswaAktifCardState extends State<ModernMahasiswaAktifCard>
                   ),
                   child: Center(
                     child: Text(
-                      widget.mahasiswaAktif.nama.substring(0, 1).toUpperCase(),
+                      '${widget.mahasiswaAktif.userId}',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 24,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                 ),
                 const SizedBox(width: 16),
-
                 // Info
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        widget.mahasiswaAktif.nama,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: -0.3,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 4),
-                      // Status badge
+                      // Badge post id
                       Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 2,
-                        ),
+                            horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
-                          color: Colors.green.withOpacity(0.1),
+                          color: gradientColors[0].withOpacity(0.1),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: Colors.green.withOpacity(0.3),
-                          ),
                         ),
                         child: Text(
-                          widget.mahasiswaAktif.status,
-                          style: const TextStyle(
+                          'Post #${widget.mahasiswaAktif.id}',
+                          style: TextStyle(
                             fontSize: 11,
-                            color: Colors.green,
+                            color: gradientColors[0],
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
                       const SizedBox(height: 6),
-                      _buildInfoRow(
-                        Icons.badge_outlined,
-                        'NIM: ${widget.mahasiswaAktif.nim}',
+                      Text(
+                        widget.mahasiswaAktif.title,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: -0.3,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 4),
-                      _buildInfoRow(
-                        Icons.school_outlined,
-                        widget.mahasiswaAktif.jurusan,
-                      ),
-                      const SizedBox(height: 4),
-                      _buildInfoRow(
-                        Icons.layers_outlined,
-                        'Semester ${widget.mahasiswaAktif.semester} • Angkatan ${widget.mahasiswaAktif.angkatan}',
+                      Text(
+                        widget.mahasiswaAktif.body,
+                        style:
+                        TextStyle(fontSize: 12, color: Colors.grey[600]),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
                 ),
-
+                const SizedBox(width: 8),
                 // Arrow
                 Container(
                   padding: const EdgeInsets.all(8),
@@ -193,52 +177,95 @@ class _ModernMahasiswaAktifCardState extends State<ModernMahasiswaAktifCard>
       ),
     );
   }
+}
 
-  Widget _buildInfoRow(IconData icon, String text) {
-    return Row(
-      children: [
-        Icon(icon, size: 14, color: Colors.grey[600]),
-        const SizedBox(width: 6),
-        Expanded(
-          child: Text(
-            text,
-            style: TextStyle(fontSize: 13, color: Colors.grey[700]),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+// ─── 2. MahasiswaAktifEmptyState ──────────────────────────────────────────────
+class MahasiswaAktifEmptyState extends StatelessWidget {
+  final VoidCallback? onRefresh;
+
+  const MahasiswaAktifEmptyState({Key? key, this.onRefresh}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(24),
+            decoration: const BoxDecoration(
+              color: Color(0xFFF5F5F5),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.person_outline_rounded,
+                size: 64, color: Color(0xFF9E9E9E)),
           ),
-        ),
-      ],
+          const SizedBox(height: 24),
+          const Text('Tidak ada mahasiswa aktif',
+              style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF616161))),
+          const SizedBox(height: 8),
+          const Text('Belum ada mahasiswa aktif yang terdaftar',
+              style: TextStyle(fontSize: 14, color: Color(0xFF9E9E9E))),
+          if (onRefresh != null) ...[
+            const SizedBox(height: 24),
+            ElevatedButton.icon(
+              onPressed: onRefresh,
+              icon: const Icon(Icons.refresh),
+              label: const Text('Refresh'),
+              style: ElevatedButton.styleFrom(
+                padding:
+                const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
 
+// ─── 3. MahasiswaAktifListView ────────────────────────────────────────────────
 class MahasiswaAktifListView extends StatelessWidget {
   final List<MahasiswaAktifModel> mahasiswaAktifList;
-  final VoidCallback? onRefresh;
+  final VoidCallback onRefresh;
 
   const MahasiswaAktifListView({
     Key? key,
     required this.mahasiswaAktifList,
-    this.onRefresh,
+    required this.onRefresh,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    if (mahasiswaAktifList.isEmpty) {
+      return MahasiswaAktifEmptyState(onRefresh: onRefresh);
+    }
+
     return RefreshIndicator(
-      onRefresh: () async {
-        onRefresh?.call();
-      },
+      onRefresh: () async => onRefresh(),
       child: ListView.builder(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppConstants.paddingMedium),
         itemCount: mahasiswaAktifList.length,
         itemBuilder: (context, index) {
           final mahasiswaAktif = mahasiswaAktifList[index];
           final gradientColors = AppConstants.dashboardGradients[
           index % AppConstants.dashboardGradients.length];
 
-          return ModernMahasiswaAktifCard(
+          return MahasiswaAktifCard(
             mahasiswaAktif: mahasiswaAktif,
             gradientColors: gradientColors,
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('Detail: ${mahasiswaAktif.title}'),
+                  behavior: SnackBarBehavior.floating,
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+            },
           );
         },
       ),
