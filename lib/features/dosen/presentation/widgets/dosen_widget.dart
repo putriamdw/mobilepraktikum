@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mobilepraktikum/core/constants/app_constants.dart';
 import 'package:mobilepraktikum/features/dosen/data/models/dosen_model.dart';
 
-// ─── 1. ModernDosenCard ───────────────────────────────────────────────────────
+// ModernDosenCard
 class ModernDosenCard extends StatefulWidget {
   final DosenModel dosen;
   final VoidCallback? onTap;
@@ -178,7 +178,7 @@ class _ModernDosenCardState extends State<ModernDosenCard>
   }
 }
 
-// ─── 2. DosenCard (simple) ────────────────────────────────────────────────────
+// DosenCard (simple)
 class DosenCard extends StatelessWidget {
   final DosenModel dosen;
   final VoidCallback? onTap;
@@ -242,7 +242,7 @@ class DosenCard extends StatelessWidget {
   }
 }
 
-// ─── 3. DosenEmptyState ───────────────────────────────────────────────────────
+// DosenEmptyState
 class DosenEmptyState extends StatelessWidget {
   final VoidCallback? onRefresh;
 
@@ -289,7 +289,7 @@ class DosenEmptyState extends StatelessWidget {
   }
 }
 
-// ─── 4. DosenListView ─────────────────────────────────────────────────────────
+// DosenListView
 class DosenListView extends StatelessWidget {
   final List<DosenModel> dosenList;
   final VoidCallback onRefresh;

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mobilepraktikum/core/constants/app_constants.dart';
 import 'package:mobilepraktikum/features/mahasiswa/data/models/mahasiswa_model.dart';
 
-// ─── 1. MahasiswaCard ─────────────────────────────────────────────────────────
+// MahasiswaCard
 class MahasiswaCard extends StatefulWidget {
   final MahasiswaModel mahasiswa;
   final VoidCallback? onTap;
@@ -175,7 +175,7 @@ class _MahasiswaCardState extends State<MahasiswaCard>
   }
 }
 
-// ─── 2. MahasiswaEmptyState ───────────────────────────────────────────────────
+// MahasiswaEmptyState
 class MahasiswaEmptyState extends StatelessWidget {
   final VoidCallback? onRefresh;
 
@@ -223,7 +223,7 @@ class MahasiswaEmptyState extends StatelessWidget {
   }
 }
 
-// ─── 3. MahasiswaListView ─────────────────────────────────────────────────────
+// MahasiswaListView
 class MahasiswaListView extends StatelessWidget {
   final List<MahasiswaModel> mahasiswaList;
   final VoidCallback onRefresh;
