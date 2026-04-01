@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:mobilepraktikum/core/constants/app_constants.dart';
 import 'package:mobilepraktikum/features/mahasiswa/data/models/mahasiswa_model.dart';
 
-// MahasiswaCard
-class MahasiswaCard extends StatefulWidget {
+class ModernMahasiswaCard extends StatefulWidget {
   final MahasiswaModel mahasiswa;
   final VoidCallback? onTap;
   final List<Color>? gradientColors;
 
-  const MahasiswaCard({
+  const ModernMahasiswaCard({
     Key? key,
     required this.mahasiswa,
     this.onTap,
@@ -16,10 +14,10 @@ class MahasiswaCard extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<MahasiswaCard> createState() => _MahasiswaCardState();
+  State<ModernMahasiswaCard> createState() => _ModernMahasiswaCardState();
 }
 
-class _MahasiswaCardState extends State<MahasiswaCard>
+class _ModernMahasiswaCardState extends State<ModernMahasiswaCard>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
@@ -31,8 +29,9 @@ class _MahasiswaCardState extends State<MahasiswaCard>
       duration: const Duration(milliseconds: 150),
       vsync: this,
     );
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.97)
-        .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.97).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
   }
 
   @override
@@ -64,7 +63,10 @@ class _MahasiswaCardState extends State<MahasiswaCard>
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Colors.white, gradientColors[0].withOpacity(0.05)],
+              colors: [
+                Colors.white,
+                gradientColors[0].withOpacity(0.05),
+              ],
             ),
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
@@ -75,22 +77,19 @@ class _MahasiswaCardState extends State<MahasiswaCard>
               ),
             ],
             border: Border.all(
-                color: gradientColors[0].withOpacity(0.1), width: 1),
+              color: gradientColors[0].withOpacity(0.1),
+            ),
           ),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                // Avatar
+                /// AVATAR
                 Container(
                   width: 60,
                   height: 60,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: gradientColors,
-                    ),
+                    gradient: LinearGradient(colors: gradientColors),
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
@@ -111,12 +110,15 @@ class _MahasiswaCardState extends State<MahasiswaCard>
                     ),
                   ),
                 ),
+
                 const SizedBox(width: 16),
-                // Info
+
+                /// INFO
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      /// NAMA
                       Text(
                         widget.mahasiswa.name,
                         style: const TextStyle(
@@ -127,16 +129,27 @@ class _MahasiswaCardState extends State<MahasiswaCard>
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
+
                       const SizedBox(height: 8),
+
+                      /// EMAIL
                       _buildInfoRow(
-                          Icons.email_outlined, widget.mahasiswa.email),
+                        Icons.email_outlined,
+                        widget.mahasiswa.email,
+                      ),
+
                       const SizedBox(height: 4),
+
+                      /// BODY
                       _buildInfoRow(
-                          Icons.comment_outlined, widget.mahasiswa.body),
+                        Icons.notes_outlined,
+                        widget.mahasiswa.body,
+                      ),
                     ],
                   ),
                 ),
-                // Arrow
+
+                /// ICON PANAH
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
@@ -164,107 +177,13 @@ class _MahasiswaCardState extends State<MahasiswaCard>
         const SizedBox(width: 6),
         Expanded(
           child: Text(
-            text,
+            text.isEmpty ? '-' : text,
             style: TextStyle(fontSize: 13, color: Colors.grey[700]),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
         ),
       ],
-    );
-  }
-}
-
-// MahasiswaEmptyState
-class MahasiswaEmptyState extends StatelessWidget {
-  final VoidCallback? onRefresh;
-
-  const MahasiswaEmptyState({Key? key, this.onRefresh}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: const BoxDecoration(
-              color: Color(0xFFF5F5F5),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(Icons.school_outlined,
-                size: 64, color: Color(0xFF9E9E9E)),
-          ),
-          const SizedBox(height: 24),
-          const Text('Tidak ada data mahasiswa',
-              style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF616161))),
-          const SizedBox(height: 8),
-          const Text('Belum ada mahasiswa yang terdaftar',
-              style: TextStyle(fontSize: 14, color: Color(0xFF9E9E9E))),
-          if (onRefresh != null) ...[
-            const SizedBox(height: 24),
-            ElevatedButton.icon(
-              onPressed: onRefresh,
-              icon: const Icon(Icons.refresh),
-              label: const Text('Refresh'),
-              style: ElevatedButton.styleFrom(
-                padding:
-                const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-// MahasiswaListView
-class MahasiswaListView extends StatelessWidget {
-  final List<MahasiswaModel> mahasiswaList;
-  final VoidCallback onRefresh;
-
-  const MahasiswaListView({
-    Key? key,
-    required this.mahasiswaList,
-    required this.onRefresh,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    if (mahasiswaList.isEmpty) {
-      return MahasiswaEmptyState(onRefresh: onRefresh);
-    }
-
-    return RefreshIndicator(
-      onRefresh: () async => onRefresh(),
-      child: ListView.builder(
-        padding: const EdgeInsets.all(AppConstants.paddingMedium),
-        itemCount: mahasiswaList.length,
-        itemBuilder: (context, index) {
-          final mahasiswa = mahasiswaList[index];
-          final gradientColors = AppConstants.dashboardGradients[
-          index % AppConstants.dashboardGradients.length];
-
-          return MahasiswaCard(
-            mahasiswa: mahasiswa,
-            gradientColors: gradientColors,
-            onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('Detail: ${mahasiswa.name}'),
-                  behavior: SnackBarBehavior.floating,
-                  duration: const Duration(seconds: 2),
-                ),
-              );
-            },
-          );
-        },
-      ),
     );
   }
 }
